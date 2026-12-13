@@ -7,6 +7,10 @@ resource "aws_autoscaling_group" "production" {
   target_group_arns         = [aws_lb_target_group.production.arn]
   health_check_type         = "ELB"
   health_check_grace_period = 120
+  lifecycle {
+    ignore_changes = [desired_capacity]
+  }
+  default_instance_warmup = 120
   launch_template {
     id      = aws_launch_template.production.id
     version = "$Latest"
