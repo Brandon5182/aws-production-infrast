@@ -44,29 +44,29 @@ resource "aws_vpc_security_group_ingress_rule" "ec2_from_alb" {
   description                  = "Allow HTTP traffic from ALB"
 }
 resource "aws_security_group" "vpc_endpoints" {
-    name = "production-vpc-endpoints-sg"
-    description = "Security group for interface VPC endpoints"
-    vpc_id = aws_vpc.production.id
-    tags = {
-        Name = "production-vpc-endpoints-sg"
-    }
+  name        = "production-vpc-endpoints-sg"
+  description = "Security group for interface VPC endpoints"
+  vpc_id      = aws_vpc.production.id
+  tags = {
+    Name = "production-vpc-endpoints-sg"
+  }
 }
 resource "aws_vpc_security_group_ingress_rule" "endpoints_from_ec2" {
-    security_group_id = aws_security_group.vpc_endpoints.id
-    referenced_security_group_id = aws_security_group.ec2.id
-    from_port = 443
-    to_port = 443
-    ip_protocol = "tcp"
-    description = "Allow HTTPS from private EC2 instances"
+  security_group_id            = aws_security_group.vpc_endpoints.id
+  referenced_security_group_id = aws_security_group.ec2.id
+  from_port                    = 443
+  to_port                      = 443
+  ip_protocol                  = "tcp"
+  description                  = "Allow HTTPS from private EC2 instances"
 
 }
 
 resource "aws_vpc_security_group_egress_rule" "ec2_to_endpoints" {
-    security_group_id = aws_security_group.ec2.id
-    referenced_security_group_id = aws_security_group.vpc_endpoints.id
-    from_port = 443
-    to_port = 443
-    ip_protocol = "tcp"
-    description = "Allow HTTPS to VPC endpoints"
+  security_group_id            = aws_security_group.ec2.id
+  referenced_security_group_id = aws_security_group.vpc_endpoints.id
+  from_port                    = 443
+  to_port                      = 443
+  ip_protocol                  = "tcp"
+  description                  = "Allow HTTPS to VPC endpoints"
 
 }
