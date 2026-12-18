@@ -1,6 +1,6 @@
 resource "aws_s3_bucket" "terraform_state" {
   bucket        = "brandon5182-terraform-state-production"
-  force_destroy=false
+  force_destroy = false
   tags = {
     Name        = "production-terraform-state"
     Environment = "Production"
